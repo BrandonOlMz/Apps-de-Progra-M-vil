@@ -40,8 +40,8 @@ fun BotonSonido(imgRes: Int, sonidoRes: Int, nombre : String) {
     Column (
         horizontalAlignment =  Alignment.CenterHorizontally,
         modifier = Modifier.padding(4.dp).clickable{
-            mediaPlayer?.stop()
-            mediaPlayer?.release()
+            mediaPlayer?.stop() //Detiene todo en caso de que se este reproduciendo algun sonido
+            mediaPlayer?.release() //Libera los recursos del sistema para evitar fugas de info
             mediaPlayer = MediaPlayer.create(contexto, sonidoRes)
             mediaPlayer?.start()
         }
